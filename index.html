@@ -273,3 +273,45 @@
 
 </body>
 </html>
+
+<script>
+    function tab(t) {
+        document.getElementById('p-buyer').classList.toggle('active', t === 'buyer');
+        document.getElementById('p-seller').classList.toggle('active', t === 'seller');
+        document.getElementById('btn-b').className = (t === 'buyer' ? 'active-b' : '');
+        document.getElementById('btn-s').className = (t === 'seller' ? 'active-s' : '');
+    }
+
+    function onlyOne(checkbox) {
+        var checkboxes = document.getElementsByName(checkbox.name);
+        checkboxes.forEach((item) => { if (item !== checkbox) item.checked = false; });
+    }
+
+    function openModal() { document.getElementById('successModal').style.display = 'flex'; }
+    function closeModal() { document.getElementById('successModal').style.display = 'none'; }
+
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzKnf3RNiJAK80TonocYkFBWLTuSyb_qQKWAe0MLb4QWFkH_xv4ni7ncLxuNCQn-jCv/exec';
+    
+    [document.getElementById('form-buyer'), document.getElementById('form-seller')].forEach(f => {
+        f.addEventListener('submit', e => {
+            e.preventDefault();
+            const b = f.querySelector('.btn-submit');
+            const originalText = b.innerText;
+            b.innerText = "Sending...";
+            
+            fetch(scriptURL, { method: 'POST', body: new FormData(f)})
+                .then(r => { 
+                    openModal();
+                    f.reset(); 
+                    b.innerText = originalText; 
+                })
+                .catch(e => { 
+                    alert('Error submitting form. Please try again.'); 
+                    b.innerText = originalText; 
+                });
+        });
+    });
+</script>
+
+</body>
+</html>
